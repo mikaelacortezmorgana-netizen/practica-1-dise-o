@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Multimedia</title>
+<link rel="stylesheet" href="css.css">
+</head>
+<body>
+
+    <header>
+    <img src="images (8).jpg" alt="Logo Instituto" class="logo">
+    <h1>Portafolio</h1>
+    <nav>
+        <ul>
+            <li><a href="contenido.html">Inicio</a></li>
+            <li><a href="bimestre1.html">1° Bimestre</a></li>
+            <li><a href="bimestre3.html">3° Bimestre</a></li>
+            <li><a href="bimestre4.html">4° Bimestre</a></li>
+        </ul>
+    </nav>
+</header>
+ <div class="ejercicio">
+       <h3>Ejercicio 1:Formulario Validado</h3>
+<form onsubmit="return validar()">
+<input type="text" id="nombre" placeholder="Nombre">
+<button type="submit">Enviar</button>
+</form>
+
+<script>
+function validar(){
+    let nombre = document.getElementById("nombre").value;
+    if(nombre === ""){
+        alert("Ingrese su nombre");
+        return false;
+    }
+    alert("Formulario enviado");
+    return true;
+}
+</script>
+    </div>
+ <div class="ejercicio">
+    <h3>Ejercicio 2: Calculadora básica</h3>
+       <input type="number" id="a">
+<input type="number" id="b">
+<select id="op">
+<option value="+">+</option>
+<option value="-">-</option>
+<option value="*">*</option>
+<option value="/">/</option>
+</select>
+<button onclick="calcular()">Calcular</button>
+<p id="res"></p>
+
+<script>
+function calcular(){
+    let a = parseFloat(document.getElementById("a").value);
+    let b = parseFloat(document.getElementById("b").value);
+    let op = document.getElementById("op").value;
+    let r = eval(a + op + b);
+    document.getElementById("res").innerText = "Resultado: " + r;
+}
+</script>
+    </div>
+ <div class="ejercicio">
+    <h3>Ejercicio 3: Lista dinámica</h3>
+       <input type="text" id="item">
+<button onclick="agregar()">Agregar</button>
+<ul id="lista"></ul>
+
+<script>
+function agregar(){
+    let texto = document.getElementById("item").value;
+    let li = document.createElement("li");
+    li.innerText = texto;
+    document.getElementById("lista").appendChild(li);
+}
+</script>
+    </div>
+ <div class="ejercicio">
+    <h3>Ejercicio 4: Contador automático</h3>
+       <p id="contador">0</p>
+<button onclick="iniciar()">Iniciar</button>
+
+<script>
+let i=0;
+function iniciar(){
+    setInterval(()=>{
+        document.getElementById("contador").innerText = i++;
+    },1000);
+}
+</script>
+    </div>
+</body>
+</html>

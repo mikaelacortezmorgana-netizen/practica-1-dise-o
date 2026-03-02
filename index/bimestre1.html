@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi Presentación</title>
+<link rel="stylesheet" href="css.css">
+</head>
+<body>
+
+<header>
+    <img src="images (8).jpg" alt="Logo Instituto" class="logo">
+    <h1>Portafolio</h1>
+  <nav>
+        <ul>
+            <li><a href="contenido.html">Inicio</a></li>
+            <li><a href="bimestre2.html">2° Bimestre</a></li>
+            <li><a href="bimestre3.html">3° Bimestre</a></li>
+            <li><a href="bimestre4.html">4° Bimestre</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+<section class="bimestre">
+    <h2>Primer Bimestre</h2>
+
+    <div class="ejercicio">
+        <h3>Ejercicio 1: Mensaje de Bienvenida</h3>
+        <button onclick="saludar()">Mostrar Mensaje</button>
+        <p id="mensaje"></p>
+    </div>
+
+    <div class="ejercicio">
+        <h3>Ejercicio 2: Suma</h3>
+        <input type="number" id="n1" placeholder="Número 1">
+        <input type="number" id="n2" placeholder="Número 2">
+        <button onclick="sumar()">Sumar</button>
+        <p id="resultado"></p>
+    </div>
+
+    <div class="ejercicio">
+         <h3>Ejercicio 3: Cambiar Fondo</h3>
+<button onclick="cambiarColor()">Cambiar Color</button>
+
+<script>
+function cambiarColor(){
+    let color = Math.floor(Math.random() * 16777215).toString(16);
+    color = color.padStart(6, '0'); // Asegura 6 dígitos
+    document.body.style.backgroundColor = "#" + color;
+}
+</script>
+    </div>
+
+    <div class="ejercicio">
+        <h3>Ejercicio 4: Mostrar/Ocultar</h3>
+        <button onclick="toggleTexto()">Mostrar/Ocultar</button>
+        <p id="texto" style="display:none;">Texto oculto visible</p>
+    </div>
+
+</section>
+</main>
+
+<script>
+function saludar(){
+    document.getElementById("mensaje").innerText = 
+    "Bienvenido a DPW-207";
+}
+
+function sumar(){
+    let a = parseFloat(document.getElementById("n1").value);
+    let b = parseFloat(document.getElementById("n2").value);
+    document.getElementById("resultado").innerText = "Resultado: " + (a+b);
+}
+
+
+function toggleTexto(){
+    let t = document.getElementById("texto");
+    t.style.display = (t.style.display === "none") ? "block" : "none";
+}
+</script>
+
+</body>
+</html>
